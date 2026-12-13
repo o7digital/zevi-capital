@@ -1,6 +1,8 @@
 import HomeOne from "@/components/homes/home-one";
 import Wrapper from "@/layouts/Wrapper";
 
+export const revalidate = 300;
+
 export const metadata = {
   title: "Inversión Inmobiliaria en Zona Esmeralda y Estado de México | ZeVi Capital",
   description: "Consultoría e inversión inmobiliaria en Zona Esmeralda, Atizapán, Naucalpan y Huixquilucan. Compra, venta, renta, expansión empresarial y manejo de activos.",
@@ -14,9 +16,9 @@ export const metadata = {
     type: "website",
     images: [
       {
-        url: "/slider/cdmx.webp",
-        width: 2400,
-        height: 1611,
+        url: "/slider/IMG_5873.webp",
+        width: 4000,
+        height: 3000,
         alt: "ZeVi Capital",
       },
     ],
@@ -25,7 +27,7 @@ export const metadata = {
     card: "summary_large_image",
     title: "Inversión Inmobiliaria en Zona Esmeralda y Estado de México | ZeVi Capital",
     description: "Compra, venta, renta e inversión inmobiliaria en Zona Esmeralda, Atizapán, Naucalpan y Huixquilucan.",
-    images: ["/slider/cdmx.webp"],
+    images: ["/slider/IMG_5873.webp"],
   },
 };
 const index = () => {

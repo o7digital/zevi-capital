@@ -2,15 +2,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import property_data from "@/data/home-data/PropertyData";
 import { useTranslation } from "@/contexts/TranslationContext";
-import { DirectusPropertyCard, fetchDirectusProperties } from "@/lib/directusProperties";
+import { type DirectusProperty, mapDirectusPropertyCard } from "@/lib/directusProperties";
 import { defaultPropertyFilters, filterProperties, formatPropertyPrice, matchesPropertyCategory, PropertyFilters, propertyCategories, propertyCopy, propertyOperations } from "@/lib/propertyPresentation";
 
 import styles from "./Property.module.css";
-
-const fallbackProperties = property_data.filter(item => item.page === "home_1");
-type Card = typeof fallbackProperties[number] | DirectusPropertyCard;
 
 function readFilters(): PropertyFilters {
    const params = new URLSearchParams(window.location.search);
@@ -36,17 +32,12 @@ const heading = {
    fr: { title: "Notre sélection de biens", filters: "Filtres", all: "Tous", see: "Voir tous les biens", count: (n: number) => `Voir les ${n} biens` },
 };
 
-const Property = () => {
+const Property = ({ inventory }: { inventory: DirectusProperty[] }) => {
    const { t, locale } = useTranslation();
    const copy = propertyCopy[locale];
    const words = heading[locale];
    const [expanded, setExpanded] = useState(false);
    const [showAll, setShowAll] = useState(false);
-   const hasDirectusConfig = Boolean(process.env.NEXT_PUBLIC_DIRECTUS_URL || process.env.NEXT_PUBLIC_ZEVI_CATALOG_URL);
-   const [properties, setProperties] = useState<Card[]>(hasDirectusConfig ? [] : fallbackProperties);
-   const [isLoading, setIsLoading] = useState(hasDirectusConfig);
-   const [loadError, setLoadError] = useState(false);
-   const [attempt, setAttempt] = useState(0);
    const [filters, setFilters] = useState<PropertyFilters>(defaultPropertyFilters);
    const [filtersReady, setFiltersReady] = useState(false);
 
@@ -72,26 +63,8 @@ const Property = () => {
       try { sessionStorage.setItem('zevi-property-list-url', url.pathname + url.search + '#properties'); } catch { /* Storage may be disabled. */ }
    }, [filters, filtersReady]);
 
-   useEffect(() => {
-      if (!hasDirectusConfig) return;
-      let isMounted = true;
-      setIsLoading(true);
-      setLoadError(false);
-      fetchDirectusProperties()
-         .then(data => { if (isMounted) setProperties(data); })
-         .catch(() => { if (isMounted) setLoadError(true); })
-         .finally(() => { if (isMounted) setIsLoading(false); });
-      return () => { isMounted = false; };
-   }, [hasDirectusConfig, attempt]);
-
-   const summaries = useMemo(() => properties.map(item => ({
-      ...item,
-      location: 'location' in item ? item.location : item.address,
-      property_type: 'property_type' in item ? item.property_type : undefined,
-      operation_type: 'operation_type' in item ? item.operation_type : undefined,
-      currency: 'currency' in item ? item.currency : 'MXN',
-      area: 'area' in item ? item.area : item.property_info[0]?.total_feature,
-   })), [properties]);
+   const summaries = useMemo(() => inventory.map(mapDirectusPropertyCard)
+      .filter(card => card.carousel_thumb.length > 0), [inventory]);
    const filtered = useMemo(() => filterProperties(summaries, filters), [summaries, filters]);
    const uniqueOptions = (key: 'location' | 'property_type' | 'currency') => Array.from(new Set(summaries.map(item => item[key]).filter((value): value is string => Boolean(value)))).sort((a, b) => a.localeCompare(b, locale));
    const change = (key: keyof PropertyFilters, value: string) => {
@@ -115,7 +88,7 @@ const Property = () => {
             <div className={styles.heading}>
                <h2>{words.title}</h2>
                <Link href="/propiedades" className={styles.catalogLink}>
-                  {hasDirectusConfig && properties.length ? words.count(properties.length) : words.see} <i aria-hidden="true" className="bi bi-arrow-up-right" />
+                  {summaries.length ? words.count(summaries.length) : words.see} <i aria-hidden="true" className="bi bi-arrow-up-right" />
                </Link>
             </div>
             <div className={styles.sectors} role="group" aria-label={copy.type}>
@@ -139,7 +112,7 @@ const Property = () => {
                      <button key={category.id} type="button" className={styles.category} data-category={category.id} aria-pressed={filters.category === category.id} title={category.id === 'otherRegions' ? copy.otherRegionsHelp : undefined} onClick={() => change('category', filters.category === category.id ? '' : category.id)}>
                         <span className={styles.categoryIcon}><i className={`bi ${category.icon}`} aria-hidden="true" /></span>
                         <span>{category.labels[locale]}</span>
-                        <span className={styles.categoryCount}>{isLoading ? '…' : summaries.filter(item => matchesPropertyCategory(item, category.id)).length}</span>
+                        <span className={styles.categoryCount}>{summaries.filter(item => matchesPropertyCategory(item, category.id)).length}</span>
                      </button>
                   ))}
                </div>
@@ -164,13 +137,12 @@ const Property = () => {
                <p className={styles.help}>{copy.priceHelp}</p>
             </form>
             <div className={styles.results}>
-               <span role="status" aria-live="polite">{isLoading ? copy.loading : loadError ? copy.loadError : `${filtered.length} ${copy.results}`}</span>
+               <span role="status" aria-live="polite">{`${filtered.length} ${copy.results}`}</span>
                {active && <button type="button" className={styles.reset} onClick={reset}>{copy.reset}</button>}
-               {loadError && <button type="button" className={styles.reset} onClick={() => setAttempt(value => value + 1)}>{copy.retry}</button>}
             </div>
-            {!isLoading && !loadError && filtered.length === 0 && <p className={styles.empty}>{copy.noResults}</p>}
+            {filtered.length === 0 && <p className={styles.empty}>{copy.noResults}</p>}
             <div className="row gx-xxl-5">
-               {!isLoading && !loadError && filtered.slice(0, showAll || active ? filtered.length : 6).map(item => {
+               {filtered.slice(0, showAll || active ? filtered.length : 6).map(item => {
                   const href = 'href' in item && item.href ? item.href : '/listing_details_01';
                   const operations = propertyOperations(item);
                   const tag = operations.map(operation => operation === 'sale' ? copy.sale : copy.rent).join(' / ') || item.tag;
