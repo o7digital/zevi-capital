@@ -1,4 +1,5 @@
 "use client"
+import { useSector, inSector } from "./Sectors"
 import Image from "next/image"
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -58,8 +59,10 @@ const Property = () => {
       };
    }, [hasDirectusConfig]);
    
+   const {selected,select,items,reset,empty} = useSector()
+   const visible = properties.filter(item=>inSector(selected, "property_type" in item ? String(item.property_type || "") : "", String(item.title)))
    return (
-      <div id="properties" className="property-listing-one bg-pink-two mt-150 xl-mt-120 pt-140 xl-pt-120 lg-pt-80 pb-180 xl-pb-120 lg-pb-100">
+      <div id="properties" tabIndex={-1} className="property-listing-one bg-pink-two mt-150 xl-mt-120 pt-140 xl-pt-120 lg-pt-80 pb-180 xl-pb-120 lg-pb-100">
          <div className="container">
             <div className="position-relative">
                <div className="title-one text-center text-lg-start mb-45 xl-mb-30 lg-mb-20 wow fadeInUp">
@@ -67,6 +70,10 @@ const Property = () => {
                   <p className="fs-22 mt-xs">{t('property.subtitle')}</p>
                </div>
 
+               {selected >= 0 && <div className="zevi-selected" aria-live="polite">
+                  <strong>{items[selected][0]}</strong>
+                  <button type="button" onClick={()=>select(-1)}>{reset} ×</button>
+               </div>}
                <div className="row gx-xxl-5">
                   {isLoading && (
                      <div className="col-12">
@@ -80,13 +87,13 @@ const Property = () => {
                      </div>
                   )}
 
-                  {!isLoading && !loadError && properties.length === 0 && (
+                  {!isLoading && !loadError && visible.length === 0 && (
                      <div className="col-12">
-                        <p className="fs-20 color-dark mt-40">No hay propiedades disponibles.</p>
+                        <p className="fs-20 color-dark mt-40">{selected >= 0 ? empty : "No hay propiedades disponibles."}</p>
                      </div>
                   )}
 
-                  {properties.map((item) => (
+                  {visible.map((item) => (
                      <div key={item.id} className="col-lg-4 col-md-6 d-flex mt-40 wow fadeInUp" data-wow-delay={item.data_delay_time}>
                         <div className="listing-card-one border-25 h-100 w-100">
                            <div className="img-gallery p-15">

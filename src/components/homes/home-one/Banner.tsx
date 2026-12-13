@@ -1,6 +1,7 @@
 "use client"
 import { useEffect, useRef } from "react"
 import { HeroCopy } from "./BLockFeatureOne"
+import { Sectors } from "./Sectors"
 import Slider from "react-slick"
 import DropdownOne from "@/components/search-dropdown/home-dropdown/DropdownOne"
 
@@ -101,6 +102,7 @@ const Banner = () => {
          </div>
 
          <div className="container position-relative"><HeroCopy /></div>
+         <Sectors />
          </div>
          <div className="container zevi-finder">
             <div className="search-wrapper-one layout-one bg position-relative">

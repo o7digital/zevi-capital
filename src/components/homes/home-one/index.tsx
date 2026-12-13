@@ -1,3 +1,4 @@
+import { SectorProvider } from "./Sectors"
 import FooterOne from "@/layouts/footers/FooterOne"
 import HeaderOne from "@/layouts/headers/HeaderOne"
 import Banner from "./Banner"
@@ -12,9 +13,11 @@ const HomeOne = () => {
   return (
     <>
       <HeaderOne style={false} />
+      <SectorProvider>
       <Banner />
       <BLockFeatureOne />
       <Property />
+      </SectorProvider>
       {/* <AgentArea style={false} /> */}
       <Feedback />
       {/* <BLockFeatureFive style={false} /> */}

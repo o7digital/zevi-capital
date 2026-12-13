@@ -1,48 +1,48 @@
-// ZeVi Capital · midnight blue
-$zevi-blue: #071e39;
-$zevi-azure: #135ca0;
-$zevi-sky: #5387b8;
-$zevi-stone: #f1f6fb;
-$zevi-slate: #536575;
-$zevi-line: #D7E0E5;
+// ZeVi Capital · warm neutrals
+$zevi-ink: #26221e;
+$zevi-bronze: #795632;
+$zevi-sand: #b68c59;
+$zevi-stone: #f8f5ef;
+$zevi-slate: #625b53;
+$zevi-line: #dcd4c8;
 
 // Existing navigation and inline button colors.
 body .main-page-wrapper .theme-main-menu {
-  .nav-item .nav-link { color: $zevi-blue !important; }
+  .nav-item .nav-link { color: $zevi-ink !important; }
   .nav-item .nav-link:hover,
-  .nav-item .nav-link:focus-visible { color: $zevi-azure !important; }
-  .logo span { color: $zevi-blue !important; }
-  .btn-one { background-color: $zevi-azure !important; border-color: $zevi-azure !important; }
+  .nav-item .nav-link:focus-visible { color: $zevi-bronze !important; }
+  .logo span { color: $zevi-ink !important; }
+  .btn-one { background-color: $zevi-bronze !important; border-color: $zevi-bronze !important; }
   .btn-one:hover,
-  .btn-one:focus-visible { background-color: $zevi-blue !important; border-color: $zevi-blue !important; }
+  .btn-one:focus-visible { background-color: $zevi-ink !important; border-color: $zevi-ink !important; }
   .navbar-toggler span,
   .navbar-toggler::before,
-  .navbar-toggler::after { background-color: $zevi-blue !important; }
+  .navbar-toggler::after { background-color: $zevi-ink !important; }
 }
 
 // Homepage: same introduction, actions and search block.
 .strategy-home {
   background-color: $zevi-stone !important;
-  color: $zevi-blue !important;
-  h1, h2, h3 { color: $zevi-blue; }
-  .strategy-home__eyebrow { color: $zevi-azure !important; }
+  color: $zevi-ink !important;
+  h1, h2, h3 { color: $zevi-ink; }
+  .strategy-home__eyebrow { color: $zevi-bronze !important; }
   .strategy-home__copy p,
   .strategy-home__search-head p,
   .strategy-home__note,
   li { color: $zevi-slate !important; }
   .strategy-home__copy .lead,
-  .strategy-home__copy strong { color: $zevi-blue !important; }
+  .strategy-home__copy strong { color: $zevi-ink !important; }
   .strategy-home__actions,
   .strategy-home__search-head,
   .strategy-home__note { border-color: $zevi-line !important; }
-  .strategy-btn { color: $zevi-blue !important; border-color: $zevi-azure !important; }
+  .strategy-btn { color: $zevi-ink !important; border-color: $zevi-bronze !important; }
   .strategy-btn--dark,
   .strategy-btn:hover,
-  .strategy-btn:focus-visible { color: #fff !important; background-color: $zevi-azure !important; }
+  .strategy-btn:focus-visible { color: #fff !important; background-color: $zevi-bronze !important; }
   .strategy-btn--dark:hover,
-  .strategy-btn--dark:focus-visible { background-color: $zevi-blue !important; }
-  .strategy-link { color: $zevi-blue !important; border-color: $zevi-sky !important; }
-  li::before { background-color: $zevi-sky !important; }
+  .strategy-btn--dark:focus-visible { background-color: $zevi-ink !important; }
+  .strategy-link { color: $zevi-ink !important; border-color: $zevi-sand !important; }
+  li::before { background-color: $zevi-sand !important; }
 }
 
 // Existing about, services, transaction advisory and insights sections.
@@ -50,17 +50,17 @@ body .main-page-wrapper .theme-main-menu {
 .services-page,
 .certainty-page,
 .insights-page {
-  color: $zevi-blue !important;
-  h1, h2, h3, h4, h5, h6 { color: $zevi-blue; }
+  color: $zevi-ink !important;
+  h1, h2, h3, h4, h5, h6 { color: $zevi-ink; }
 }
 .about-strategy {
   background-color: $zevi-stone !important;
   p { color: $zevi-slate !important; }
   .about-strategy__lead p:first-child,
-  .about-strategy__difference .statement { color: $zevi-blue !important; }
+  .about-strategy__difference .statement { color: $zevi-ink !important; }
   .about-strategy__eyebrow,
   .about-strategy__pillars article > span,
-  .about-strategy__cards span { color: $zevi-azure !important; }
+  .about-strategy__cards span { color: $zevi-bronze !important; }
   .about-strategy__pillars { background-color: $zevi-line !important; border-color: $zevi-line !important; }
   .about-strategy__difference-head,
   .about-strategy__cards article { border-color: $zevi-line !important; }
@@ -68,11 +68,11 @@ body .main-page-wrapper .theme-main-menu {
 .services-hero,
 .insights-hero {
   // Keep the existing photos; change only the tint of their overlays.
-  background-image: linear-gradient(90deg, rgba($zevi-blue, .93), rgba($zevi-blue, .64)), url('/images/retrosupply-jLwVAUtLOAQ-unsplash(1).webp') !important;
+  background-image: linear-gradient(90deg, rgba($zevi-ink, .93), rgba($zevi-ink, .64)), url('/images/retrosupply-jLwVAUtLOAQ-unsplash(1).webp') !important;
   h1 { color: #fff; }
-  > .container > span { color: $zevi-sky !important; }
+  > .container > span { color: $zevi-sand !important; }
 }
-.insights-hero { background-image: linear-gradient(90deg, rgba($zevi-blue, .92), rgba($zevi-blue, .62)), url('/images/thought-catalog-505eectW54k-unsplash.webp') !important; }
+.insights-hero { background-image: linear-gradient(90deg, rgba($zevi-ink, .92), rgba($zevi-ink, .62)), url('/images/thought-catalog-505eectW54k-unsplash.webp') !important; }
 .services-intro,
 .service-detail,
 .service-title blockquote,
@@ -85,7 +85,7 @@ body .main-page-wrapper .theme-main-menu {
 .certainty-card__number,
 .certainty-services article > span,
 .certainty-services li::before,
-.insights-card__meta { color: $zevi-azure !important; }
+.insights-card__meta { color: $zevi-bronze !important; }
 .services-intro p,
 .service-title p,
 .service-detail li,
@@ -95,82 +95,82 @@ body .main-page-wrapper .theme-main-menu {
 .insights-list__head p,
 .insights-card__body p { color: $zevi-slate !important; }
 .service-title .lead,
-.certainty-intro__copy .lead { color: $zevi-blue !important; }
+.certainty-intro__copy .lead { color: $zevi-ink !important; }
 .services-list article,
 .certainty-principles,
 .certainty-principles span,
 .certainty-services__grid,
 .certainty-services article,
 .certainty-services ul { border-color: $zevi-line !important; }
-.service-title blockquote { border-color: $zevi-sky !important; }
+.service-title blockquote { border-color: $zevi-sand !important; }
 .services-hero a,
 .services-cta a,
 .certainty-cta,
-.insights-newsletter a { background-color: $zevi-azure !important; color: #fff !important; }
+.insights-newsletter a { background-color: $zevi-bronze !important; color: #fff !important; }
 .services-hero a:hover,
 .services-cta a:hover,
 .certainty-cta:hover,
-.insights-newsletter a:hover { background-color: $zevi-blue !important; }
+.insights-newsletter a:hover { background-color: $zevi-ink !important; }
 .services-cta,
-.certainty-footer-cta { background-color: $zevi-blue !important; }
+.certainty-footer-cta { background-color: $zevi-ink !important; }
 .services-cta h2,
 .certainty-footer-cta h2 { color: #fff; }
 .services-cta span,
-.certainty-footer-cta .certainty-eyebrow { color: $zevi-sky !important; }
+.certainty-footer-cta .certainty-eyebrow { color: $zevi-sand !important; }
 .insights-newsletter { background-color: $zevi-stone !important; }
-.insights-newsletter span { color: $zevi-azure !important; }
-.insights-card__body a { color: $zevi-blue !important; border-color: $zevi-sky !important; }
+.insights-newsletter span { color: $zevi-bronze !important; }
+.insights-card__body a { color: $zevi-ink !important; border-color: $zevi-sand !important; }
 
 // Existing listing cards, contact actions and footer.
 .btn-four,
 .btn-five,
-.btn-nine { background-color: $zevi-azure; border-color: $zevi-azure; color: #fff; }
+.btn-nine { background-color: $zevi-bronze; border-color: $zevi-bronze; color: #fff; }
 .btn-four:hover,
 .btn-five:hover,
-.btn-nine:hover { background-color: $zevi-blue; border-color: $zevi-blue; color: #fff; }
+.btn-nine:hover { background-color: $zevi-ink; border-color: $zevi-ink; color: #fff; }
 .listing-card-one .tag,
-.listing-card-four .tag { background-color: $zevi-blue; color: #fff; }
-.fancy-banner-two::before { background-color: rgba($zevi-blue, .55); }
+.listing-card-four .tag { background-color: $zevi-ink; color: #fff; }
+.fancy-banner-two::before { background-color: rgba($zevi-ink, .55); }
 .footer-four { background-color: $zevi-stone; }
-.footer-four .bottom-footer { border-color: $zevi-sky; }
+.footer-four .bottom-footer { border-color: $zevi-sand; }
 .footer-four .email,
-.footer-four .social-icon a { color: $zevi-blue; border-color: $zevi-blue; }
+.footer-four .social-icon a { color: $zevi-ink; border-color: $zevi-ink; }
 .footer-one { background-color: $zevi-stone !important; }
-.footer-one.dark-bg { background-color: $zevi-blue !important; }
-.footer-one .footer-intro .bg-wrapper { background-color: $zevi-blue !important; }
-.footer-one .footer-title { color: $zevi-blue !important; }
+.footer-one.dark-bg { background-color: $zevi-ink !important; }
+.footer-one .footer-intro .bg-wrapper { background-color: $zevi-ink !important; }
+.footer-one .footer-title { color: $zevi-ink !important; }
 .footer-one .footer-nav-link a { color: $zevi-slate !important; }
 .footer-one.dark-bg .footer-title,
 .footer-one.dark-bg .footer-nav-link a { color: #fff !important; }
 .footer-one .footer-nav-link a:hover,
-.footer-one .footer-nav-link a:focus-visible { color: $zevi-azure !important; }
-.footer-one .footer-nav { border-color: $zevi-sky; }
+.footer-one .footer-nav-link a:focus-visible { color: $zevi-bronze !important; }
+.footer-one .footer-nav { border-color: $zevi-sand; }
 
-/* Midnight masthead */
+/* Masthead */
 body .main-page-wrapper .theme-main-menu.menu-style-one {
-  background: linear-gradient(110deg,#04162b,#103760 65%,#061c36) !important;
+  background: linear-gradient(110deg,#211c19,#302822 65%,#201c19) !important;
   border-bottom: 1px solid #ffffff40 !important;
 }
 .theme-main-menu.menu-style-one .inner-content.gap-one { padding: 12px 3vw; }
 .theme-main-menu.menu-style-one .top-header .logo img {
   height: 74px !important;
-  filter: invert(1) hue-rotate(180deg);
+  filter: invert(1) grayscale(1) sepia(.65);
   mix-blend-mode: screen;
 }
 body .main-page-wrapper .theme-main-menu.menu-style-one .top-header > div > .logo span { color:white !important; }
 .theme-main-menu.menu-style-one .top-header > div > .logo a > div { margin-left:0 !important; }
 body .main-page-wrapper .theme-main-menu.menu-style-one .btn-one {
-  background: #ffffff0d !important; border: 1px solid #b4d2ee !important;
+  background: #ffffff0d !important; border: 1px solid #dec5a3 !important;
   border-radius:5px; line-height:40px; padding:0 18px;
 }
-body .main-page-wrapper .theme-main-menu.menu-style-one .btn-one:hover { background:#185895 !important; }
-.theme-main-menu.menu-style-one .navbar-toggler { background:#e2efff; border-radius:5px; }
+body .main-page-wrapper .theme-main-menu.menu-style-one .btn-one:hover { background:#735334 !important; }
+.theme-main-menu.menu-style-one .navbar-toggler { background:#f8efe5; border-radius:5px; }
 @media (min-width:992px) {
   body .main-page-wrapper .theme-main-menu.menu-style-one .nav-item .nav-link {
     color:white !important; margin:0 .75vw; padding-inline:0; font-size:clamp(14px,1.1vw,17px);
   }
   body .main-page-wrapper .theme-main-menu.menu-style-one .nav-item .nav-link:hover,
-  body .main-page-wrapper .theme-main-menu.menu-style-one .nav-item .nav-link:focus-visible { color:#a5d7ff !important; }
+  body .main-page-wrapper .theme-main-menu.menu-style-one .nav-item .nav-link:focus-visible { color:#f1cca1 !important; }
 }
 @media (max-width:1199px) {
   .theme-main-menu.menu-style-one .top-header .logo img { height:52px !important; }
@@ -178,55 +178,55 @@ body .main-page-wrapper .theme-main-menu.menu-style-one .btn-one:hover { backgro
   .theme-main-menu.menu-style-one .inner-content.gap-one { padding-inline:14px; }
 }
 /* Hero and search */
-.zevi-showcase { background:#f1f6fb; }
+.zevi-showcase { background:#f8f5ef; }
 .zevi-stage {
-  background:#061d37; isolation:isolate; overflow:hidden;
-  display:grid; align-items:center; min-height:clamp(590px,78svh,860px);
-  padding:80px 0 130px;
+  background:#231f1c; isolation:isolate; overflow:hidden;
+  display:flex; flex-direction:column; justify-content:center; gap:clamp(26px,5vh,64px); min-height:calc(100svh - 98px);
+  padding:clamp(34px,6vh,80px) 0 95px;
 }
-.zevi-stage .slick-slide img { filter:saturate(.88); }
+.zevi-stage .slick-slide img { filter:saturate(.84) sepia(.13); }
 .zevi-stage .slick-slide::after {
   content:""; position:absolute; inset:0; pointer-events:none;
-  background:linear-gradient(90deg,rgba(3,19,41,.96),rgba(4,31,63,.78) 43%,rgba(5,32,64,.08) 90%),
-             linear-gradient(0deg,rgba(3,21,47,.9),transparent 42%);
+  background:linear-gradient(90deg,rgba(25,19,15,.88),rgba(38,28,23,.67) 43%,rgba(37,25,18,.03) 90%),
+             linear-gradient(0deg,rgba(22,17,14,.88),transparent 42%);
 }
 .zevi-stage > .container { z-index:1; pointer-events:none; }
 .zevi-caption { margin-left:max(0px,calc(84px - (100vw - 100%)/2)); max-width:min(66vw,840px); }
-.zevi-caption > span { color:#c3e1ff; font:600 12px/1.6 Arial,sans-serif; letter-spacing:.19em; text-transform:uppercase; }
+.zevi-caption > span { color:#f2d4ab; font:600 12px/1.6 Arial,sans-serif; letter-spacing:.19em; text-transform:uppercase; }
 .zevi-caption > span::after { content:""; display:inline-block; width:50px; border-top:1px solid; vertical-align:middle; margin-left:18px; }
 .zevi-caption #strategy-title {
-  color:#fff; font:400 clamp(44px,4.65vw,78px)/1.04 Georgia,serif;
-  letter-spacing:-.035em; text-wrap:balance; margin:22px 0;
+  color:#fff; font:400 clamp(42px,4.2vw,74px)/1.04 Georgia,serif;
+  letter-spacing:-.035em; text-wrap:balance; margin:16px 0;
 }
-.zevi-caption p { color:#edf6ff; max-width:610px; font-size:clamp(17px,1.35vw,21px); line-height:1.55; margin:0; }
-.zevi-actions { display:flex; gap:14px; flex-wrap:wrap; margin-top:30px; }
+.zevi-caption p { color:#fffaf1; max-width:610px; font-size:clamp(17px,1.35vw,21px); line-height:1.55; margin:0; }
+.zevi-actions { display:flex; gap:14px; flex-wrap:wrap; margin-top:22px; }
 .zevi-actions a {
   pointer-events:auto; display:inline-flex; align-items:center; justify-content:center;
-  color:white; border:1px solid #ffffffbd; background:#08284980; border-radius:5px;
+  color:white; border:1px solid #ffffffbd; background:#21191180; border-radius:5px;
   font-size:15px; font-weight:600; padding:13px 22px; transition:background .2s,color .2s;
 }
-.zevi-actions a:first-child { color:#071e39; background:white; }
+.zevi-actions a:first-child { color:#26221e; background:#fff8ee; }
 .zevi-actions a:first-child::after { content:"→"; margin-left:18px; font:22px/1 Arial,sans-serif; }
-.zevi-actions a:hover,.zevi-actions a:focus-visible { color:#071e39; background:#c2e4ff; }
+.zevi-actions a:hover,.zevi-actions a:focus-visible { color:#26221e; background:#f7dfbe; }
 .zevi-stage .hero-slider-wrapper .slick-slider .slick-dots { bottom:65px; }
-.zevi-stage .hero-slider-wrapper .slick-slider .hero-slider-arrow { border:1px solid #ffffff80; background:#061d3780; }
+.zevi-stage .hero-slider-wrapper .slick-slider .hero-slider-arrow { border:1px solid #ffffff80; background:#231f1c80; }
 .zevi-finder { position:relative; margin-top:-42px; z-index:4; }
-.zevi-finder .search-wrapper-one.layout-one { padding:0; border-radius:12px; box-shadow:0 20px 50px #0d335519; }
+.zevi-finder .search-wrapper-one.layout-one { padding:0; border-radius:12px; box-shadow:0 20px 50px #39251612; }
 .zevi-finder .search-wrapper-one.layout-one .bg-wrapper { background:#fff; border-radius:12px; padding:20px; }
-.zevi-finder .search-wrapper-one .search-btn { background:#104f8b; color:white; border-radius:6px; }
-.zevi-finder .search-wrapper-one .search-btn:hover { background:#062140; }
+.zevi-finder .search-wrapper-one .search-btn { background:#382d24; color:white; border-radius:6px; }
+.zevi-finder .search-wrapper-one .search-btn:hover { background:#785530; }
 body .strategy-home { padding:78px 0; }
 body .strategy-home .strategy-home__intro > strong {
-  font:italic 400 clamp(38px,4vw,64px)/1.1 Georgia,serif; color:#113e6a; letter-spacing:-.03em; text-wrap:balance;
+  font:italic 400 clamp(38px,4vw,64px)/1.1 Georgia,serif; color:#84603d; letter-spacing:-.03em; text-wrap:balance;
 }
-body .strategy-home .strategy-home__search { border-radius:12px; box-shadow:0 15px 55px #0d335510; }
+body .strategy-home .strategy-home__search { border-radius:12px; box-shadow:0 15px 55px #3925160a; }
 body .strategy-home .strategy-home__search h2,
-.property-listing-one .title-one h2,.feedback-section-one .title-one h2 { font-family:Georgia,serif; font-weight:400; letter-spacing:-.03em; color:#071e39; }
+.property-listing-one .title-one h2,.feedback-section-one .title-one h2 { font-family:Georgia,serif; font-weight:400; letter-spacing:-.03em; color:#26221e; }
 body .property-listing-one.bg-pink-two { background:#fff; margin-top:0 !important; padding-block:80px !important; }
-.property-listing-one .listing-card-one { border:1px solid #d6e4f1; box-shadow:0 12px 35px #0d33550e; }
+.property-listing-one .listing-card-one { border:1px solid #e6dfd5; box-shadow:0 12px 35px #39251608; }
 @media(max-width:767px) {
-  .zevi-stage { padding:62px 0 155px; min-height:0; }
-  .zevi-stage .slick-slide::after { background:linear-gradient(100deg,#041932ef,#072b51aa),linear-gradient(0deg,#031731bb,transparent); }
+  .zevi-stage { padding:42px 0 115px; min-height:0; }
+  .zevi-stage .slick-slide::after { background:linear-gradient(100deg,#211912ef,#34261aaa),linear-gradient(0deg,#1e1813bb,transparent); }
   .zevi-caption { margin:0 10px; max-width:none; }
   .zevi-caption #strategy-title { font-size:clamp(33px,9vw,46px); line-height:1.08; }
   .zevi-caption > span { font-size:10px; letter-spacing:.13em; }
@@ -238,4 +238,54 @@ body .property-listing-one.bg-pink-two { background:#fff; margin-top:0 !importan
   .zevi-stage .hero-slider-wrapper .slick-slider .slick-dots { left:66px; right:66px; gap:6px; bottom:65px; }
   .zevi-finder .search-wrapper-one.layout-one .bg-wrapper { padding:14px; }
   body .strategy-home { padding:52px 0; }
+}
+
+.zevi-sectors {
+  position:relative; z-index:2; width:min(92%,1500px); margin:0 auto;
+  display:grid; grid-template-columns:repeat(6,minmax(0,1fr));
+  background:rgba(31,24,19,.75); backdrop-filter:blur(15px);
+  border:1px solid #e8ceb337; border-radius:5px;
+}
+.zevi-sectors a {
+  position:relative; display:flex; align-items:center; flex-direction:column;
+  padding:16px 9px; color:#fff9ef; text-align:center;
+  transition:background .25s; text-decoration:none;
+}
+.zevi-sectors a::before {
+  content:""; position:absolute; inset:15% auto 15% 0; border-left:1px solid #debc8885;
+}
+.zevi-sectors a:first-child::before { display:none; }
+.zevi-sectors span { font:400 clamp(18px,1.52vw,26px)/1.2 Georgia,serif; margin:9px 0 5px; }
+.zevi-sectors small { font:400 clamp(12px,.95vw,15px)/1.35 Arial,sans-serif; text-wrap:balance; }
+.zevi-sectors a:is(:hover,:focus-visible,[aria-current]) { color:#fff8e9; background:rgba(173,121,64,.32); }
+.zevi-sectors a:is(:hover,:focus-visible,[aria-current])::after {
+  content:"↗"; position:absolute; right:10px; top:7px; color:#ffe0b2;
+}
+.zevi-sectors a:focus-visible { outline:2px solid #ffdbad; }
+#properties { scroll-margin-top:110px; }
+.zevi-selected { display:flex; flex-wrap:wrap; align-items:center; gap:18px; }
+.zevi-selected button { background:#302822; padding:9px 16px; color:#fff8ef; border-radius:4px; }
+.zevi-actions a { text-decoration:none; }
+.zevi-finder .search-wrapper-one.layout-one .bg-wrapper,
+body .strategy-home .strategy-home__search { border-radius:5px; }
+.property-listing-one .title-one h3, .theme-main-menu.menu-style-one .logo span {
+  font-family:Georgia,serif !important; font-weight:400 !important;
+}
+.theme-main-menu.menu-style-one .desktop-language-selector .btn {
+  filter:grayscale(1) sepia(.22); border:1px solid #c2ad91 !important;
+}
+@media(max-width:991px) {
+  .zevi-sectors { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .zevi-sectors a:nth-child(4)::before { display:none; }
+  .zevi-sectors a:nth-child(n+4) { border-top:1px solid #debc8845; }
+  .zevi-stage .hero-slider-wrapper .slick-slider .hero-slider-arrow { top:auto; bottom:56px; }
+  .zevi-stage { padding-bottom:115px; }
+}
+@media(max-width:575px) {
+  .zevi-sectors { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .zevi-sectors a:nth-child(odd)::before {display:none;}
+  .zevi-sectors a:nth-child(4)::before {display:block;}
+  .zevi-sectors a:nth-child(3) {border-top:1px solid #debc8845;}
+  .zevi-sectors a { padding:12px 6px; }
+  .zevi-sectors svg { width:32px; height:32px; }
 }

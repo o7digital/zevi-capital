@@ -7,6 +7,7 @@ export interface DirectusPropertyCard {
    href?: string;
    tag: string;
    tag_bg?: string;
+   property_type?: string;
    title: string;
    address: string;
    property_info: {
@@ -114,6 +115,7 @@ export function mapDirectusPropertyCard(property: DirectusProperty, index = 0): 
       href: `/listing_details_01?id=${property.id}`,
       tag: property.tag || property.listing_status || "FOR SALE",
       tag_bg: property.tag_bg,
+      property_type: property.property_type,
       title: property.title || "Untitled property",
       address: property.address || property.location || "",
       property_info: [

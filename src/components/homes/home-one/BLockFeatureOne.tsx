@@ -57,8 +57,8 @@ export function HeroCopy() {
       <h1 id="strategy-title">{copy.title}</h1>
       <p>{copy.lead}</p>
       <div className="zevi-actions">
-        <Link href="/contact" className="strategy-btn strategy-btn--dark">{copy.advice}</Link>
         <Link href="/listing_01" className="strategy-btn">{copy.properties}</Link>
+        <Link href="/services" className="strategy-btn">{{es:"Nuestros servicios",fr:"Nos services",en:"Our services"}[locale]}</Link>
       </div>
     </div>
   )
@@ -80,6 +80,7 @@ const BLockFeatureOne = () => {
       </div>
 
       <div className="strategy-home__actions">
+        <Link href="/contact" className="strategy-btn strategy-btn--dark">{copy.advice}</Link>
         <Link href="/contact" className="strategy-link">{copy.sell} <i className="bi bi-arrow-up-right" /></Link>
         <Link href="/contact" className="strategy-link">{copy.business} <i className="bi bi-arrow-up-right" /></Link>
       </div>
