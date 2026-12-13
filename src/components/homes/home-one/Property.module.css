@@ -45,4 +45,4 @@
 .more:hover {background:#102333}
 .wrap button:focus-visible,.wrap a:focus-visible {outline:3px solid #087f83;outline-offset:3px}
 @media(max-width:1120px){.sectors button{font-size:14px}.sectors i{display:none}.sectors .advanced i{display:inline}}
-@media(max-width:760px){.wrap{padding-block:32px}.heading h2{font-size:clamp(27px,7.4vw,36px)}.sectors{margin-top:18px;gap:2px 15px}.sectors button{padding:7px 0}.sectors .advanced{margin:0}.heading .catalogLink{font-size:14px}}
+@media(max-width:760px){.wrap{padding-block:32px}.heading h2{font-size:clamp(23px,6.9vw,36px)}.sectors{margin-top:18px;gap:2px 15px}.sectors button{padding:7px 0}.sectors .advanced{margin:0}.heading .catalogLink{font-size:14px}}

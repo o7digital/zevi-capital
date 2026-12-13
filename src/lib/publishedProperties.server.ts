@@ -3,7 +3,7 @@ import { cache } from 'react';
 import type { DirectusProperty } from './directusProperties';
 import { propertyPlainText } from './propertySeo';
 
-const baseUrl = process.env.NEXT_PUBLIC_DIRECTUS_URL?.replace(/\/$/, '');
+const baseUrl = (process.env.NEXT_PUBLIC_DIRECTUS_URL || process.env.NEXT_PUBLIC_PREVIEW_CATALOG_URL)?.replace(/\/$/, '');
 const publicFields = ['id', 'title', 'description', 'price', 'location', 'address', 'status', 'listing_status', 'tag', 'tag_bg', 'sqft', 'bedrooms', 'bathrooms', 'price_text', 'easybroker_id', 'property_type', 'operation_type', 'currency', 'public_url', 'latitude', 'longitude'] as const;
 
 function publicProperty(value: Record<string, any>): DirectusProperty {

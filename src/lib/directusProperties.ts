@@ -66,7 +66,7 @@ export interface DirectusProperty {
    longitude?: number | string;
 }
 
-const DIRECTUS_URL = process.env.NEXT_PUBLIC_DIRECTUS_URL?.replace(/\/$/, "");
+const DIRECTUS_URL = (process.env.NEXT_PUBLIC_DIRECTUS_URL || process.env.NEXT_PUBLIC_PREVIEW_CATALOG_URL)?.replace(/\/$/, "");
 
 function toNumber(value: number | string | undefined, fallback = 0) {
    const numberValue = Number(value);
