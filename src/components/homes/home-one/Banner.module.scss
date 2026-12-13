@@ -2,11 +2,31 @@ $navy: #102333;
 $teal: #087f83;
 $champagne: #b49a70;
 .hero {
-  display:grid; grid-template-columns:45% 55%; color:$navy; background:#f3f5f5;
+  color:$navy; background:#f3f5f5;
   a, button { transition: color .2s, background-color .2s, border-color .2s; text-decoration:none; }
   :focus-visible { outline:3px solid $champagne; outline-offset:3px; }
 }
+.stage {
+  --panel-width:45%; --slide:.6s cubic-bezier(.22,.68,.24,1);
+  position:relative; overflow:hidden; background:$navy; isolation:isolate;
+}
+.hero .panelToggle {
+  position:absolute; top:18px; left:calc(var(--panel-width) + 18px); z-index:2;
+  display:flex; align-items:center; justify-content:center; gap:9px; padding:0;
+  min-width:44px; height:44px; border:1px solid #ffffff9e; border-radius:24px;
+  background:rgba(16,35,51,.78); color:white; font-size:14px; font-weight:600;
+  transition:left var(--slide), top var(--slide), background-color .2s;
+  &:hover, &:focus-visible {background:$navy}
+  i {font-size:16px}
+}
+.stage[data-expanded=false] {
+  .panelToggle {left:18px; padding-inline:16px}
+  .gallery {left:0}
+  .intro {transform:translateX(-100%); pointer-events:none; visibility:hidden; transition:transform var(--slide),visibility 0s .6s}
+}
 .intro {
+  position:relative; z-index:1; background:#f3f5f5; width:var(--panel-width);
+  transition:transform var(--slide);
   padding: clamp(42px,4.5vw,90px) 2.1vw clamp(42px,4.5vw,90px) var(--zevi-gutter);
   display:flex; justify-content:center; flex-direction:column; min-height:clamp(480px,41.7vw,790px);
   h1 { color:$navy; font:700 6.02vw/1.025 'Manrope Variable', Arial, sans-serif; letter-spacing:-.051em; margin:clamp(19px,1.85vw,37px) 0 0 -.055em; }
@@ -26,7 +46,7 @@ $champagne: #b49a70;
   a:focus-visible { outline-color:$navy; }
   i {font-size:1.3em}
 }
-.gallery { position:relative; isolation:isolate; background:$navy; overflow:hidden; margin:0; touch-action:pan-y; }
+.gallery { position:absolute; inset:0 0 0 var(--panel-width); transition:left var(--slide); isolation:isolate; background:$navy; overflow:hidden; margin:0; touch-action:pan-y; }
 .photo { object-fit:cover; opacity:0; transition:opacity 1s ease,transform 11s linear; z-index:-2; }
 .photo[data-active=true] { opacity:1; transform:scale(1.04); }
 .gallery::after { position:absolute; content:""; inset:0; background:linear-gradient(to top,rgba(4,16,25,.76),rgba(9,23,37,.26) 16%,transparent 36%); z-index:-1; }
@@ -67,7 +87,7 @@ $champagne: #b49a70;
   .audiences i {width:34px;height:34px}
 }
 @media(max-width:990px) {
-  .hero {grid-template-columns:49% 51%}
+  .stage {--panel-width:49%}
   .intro {min-height:442px}
   .intro h1 {font-size:6.55vw}
   .hero:lang(fr) .intro h1 {font-size:5.85vw}
@@ -81,7 +101,14 @@ $champagne: #b49a70;
   .audiences svg {width:32px}
 }
 @media(max-width:760px) {
-  .hero,.audiences {grid-template-columns:100%}
+  .audiences {grid-template-columns:100%}
+  .stage {--panel-width:100%; --photo-height:clamp(195px,57vw,313px); padding-bottom:var(--photo-height)}
+  .hero .panelToggle {left:var(--zevi-gutter); top:calc(100% - var(--photo-height) + 12px); height:40px; min-width:40px; font-size:13px}
+  .stage[data-expanded=false] {
+    .panelToggle {top:14px; left:var(--zevi-gutter)}
+    .intro {transform:translateY(-100%)}
+    .gallery {height:100%}
+  }
   .intro {min-height:0;padding:25px var(--zevi-gutter) 26px}
   .location {font-size:clamp(9px,2.35vw,12px);letter-spacing:.135em;gap:10px}
   .location::before {width:23px;height:2px}
@@ -90,7 +117,7 @@ $champagne: #b49a70;
   .intro .short {display:block;margin-top:14px;font-size:15px;line-height:1.45;max-width:28em}
   .buttons {margin-top:17px}
   .buttons a {padding-inline:9px;font-size:13.5px;gap:8px;min-height:46px;flex:auto;max-width:195px}
-  .gallery {height:clamp(195px,57vw,313px)}
+  .gallery {inset:auto 0 0; height:var(--photo-height); transition:height var(--slide)}
   .photo:first-child {object-position:50% 46%}
   .controls {left:var(--zevi-gutter);right:var(--zevi-gutter);bottom:16px;gap:8px;font-size:12px}
   .place {width:auto;gap:4px}
@@ -109,8 +136,9 @@ $champagne: #b49a70;
   .intro .short {font-size:14px}
   .progress span {width:14px}
   .controls {font-size:10.5px;gap:6px}
-  .gallery {height:51vw}
+  .stage {--photo-height:51vw}
 }
 @media(prefers-reduced-motion:reduce) {
+  .hero .stage .intro,.hero .stage .gallery,.hero .stage .panelToggle {transition:none}
   .photo,.photo[data-active=true],.progress b {transition:none;transform:none}
 }

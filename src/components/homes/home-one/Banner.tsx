@@ -24,18 +24,21 @@ const labels = {
     lines: ["Inversión", "inmobiliaria", "estratégica"],
     lead: "Conectamos empresas, capital y oportunidades inmobiliarias mediante análisis de mercado, asesoría transaccional y estrategias de expansión.",
     short: "Conectamos empresas, capital y oportunidades inmobiliarias en México.",
+    open: "Mostrar información", close: "Ampliar fotos", info: "Información",
     owners: "Propietarios", firms: "Empresas", play: "Reproducir", pause: "Pausar", prev: "Foto anterior", next: "Foto siguiente",
   },
   en: {
     lines: ["Strategic", "real estate", "investment"],
     lead: "We connect businesses, capital and real estate opportunities through market analysis, transaction advisory and expansion strategies.",
     short: "We connect businesses, capital and real estate opportunities in Mexico.",
+    open: "Show information", close: "Expand photos", info: "Information",
     owners: "Owners", firms: "Companies", play: "Play", pause: "Pause", prev: "Previous photo", next: "Next photo",
   },
   fr: {
     lines: ["Investissement", "immobilier", "stratégique"],
     lead: "Nous rapprochons entreprises, capitaux et opportunités immobilières grâce à l’analyse de marché, au conseil en transactions et aux stratégies d’expansion.",
     short: "Nous rapprochons entreprises, capitaux et opportunités immobilières au Mexique.",
+    open: "Afficher les informations", close: "Agrandir les photos", info: "Informations",
     owners: "Propriétaires", firms: "Entreprises", play: "Lecture", pause: "Pause", prev: "Photo précédente", next: "Photo suivante",
   },
 }
@@ -83,7 +86,7 @@ function Gallery() {
         const distance = (i + slides.length - index) % slides.length
         if (distance > 1 && distance !== slides.length - 1) return null
         return <Image key={file} src={"/slider/" + file + ".webp"} alt="" fill priority={i === 0}
-          sizes="(max-width: 760px) 100vw, 55vw" className={styles.photo} data-active={index === i} />
+          sizes="100vw" className={styles.photo} data-active={index === i} />
       })}
       <figcaption className={styles.controls}>
         <span className={styles.place}><i className="bi bi-geo-alt" aria-hidden="true" /> {slides[index][1]}</span>
@@ -98,24 +101,89 @@ function Gallery() {
   )
 }
 
+const IDLE_DELAY = 5000
+
+function useIntroPanel() {
+  const [open, setOpen] = useState(true)
+  const panel = useRef<HTMLDivElement>(null)
+  const stage = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const element = stage.current
+    if (!element) return
+    let timer: number | undefined
+    let inView = true
+    const arm = () => {
+      window.clearTimeout(timer)
+      if (!open || !inView || document.hidden) return
+      timer = window.setTimeout(() => {
+        // Never take an active link away from someone using the keyboard.
+        if (!panel.current?.contains(document.activeElement)) setOpen(false)
+      }, IDLE_DELAY)
+    }
+    const restore = () => {
+      if (!document.hidden) setOpen(true)
+      arm()
+    }
+    const onHomeLink = (event: MouseEvent) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+      if (event.target instanceof Element && event.target.closest('a[href="/"]')) restore()
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      const returning = !inView && entry.isIntersecting
+      inView = entry.isIntersecting
+      if (returning) restore()
+      else arm()
+    })
+    observer.observe(element)
+    const events = ['pointermove', 'pointerdown', 'pointerup', 'keydown', 'wheel', 'scroll', 'focusin', 'focusout']
+    if (open) events.forEach(event => window.addEventListener(event, arm, { passive: true }))
+    document.addEventListener('click', onHomeLink)
+    document.addEventListener('visibilitychange', restore)
+    window.addEventListener('pageshow', restore)
+    window.addEventListener('popstate', restore)
+    arm()
+    return () => {
+      window.clearTimeout(timer)
+      observer.disconnect()
+      events.forEach(event => window.removeEventListener(event, arm))
+      document.removeEventListener('click', onHomeLink)
+      document.removeEventListener('visibilitychange', restore)
+      window.removeEventListener('pageshow', restore)
+      window.removeEventListener('popstate', restore)
+    }
+  }, [open])
+
+  return { open, setOpen, panel, stage }
+}
+
 export default function Banner() {
   const { locale } = useTranslation()
   const copy = content[locale]
   const words = labels[locale]
   const [one, two, three] = words.lines
+  const { open, setOpen, panel, stage } = useIntroPanel()
   return (
     <section className={styles.hero} aria-labelledby="strategy-title" lang={locale}>
-      <div className={styles.intro}>
-        <span className={styles.location}>Zona Esmeralda · Estado de México</span>
-        <h1 id="strategy-title">{one} <br />{two} <br />{three}<span className="visually-hidden">{copy.title.slice(words.lines.join(" ").length)}</span><span aria-hidden="true">.</span></h1>
-        <p className={styles.lead}>{words.lead}</p>
-        <p className={styles.short}>{words.short}</p>
-        <div className={styles.buttons}>
-          <Link href="/propiedades">{copy.properties}<i className="bi bi-arrow-right" aria-hidden="true" /></Link>
-          <Link href="/contact">{copy.advice}</Link>
+      <div className={styles.stage} data-expanded={open} ref={stage}>
+        <button className={styles.panelToggle} type="button" aria-expanded={open} aria-controls="zevi-intro"
+          aria-label={open ? words.close : words.open} title={open ? words.close : words.open}
+          onClick={() => setOpen(value => !value)}>
+          <i aria-hidden="true" className={open ? "bi bi-arrows-fullscreen" : "bi bi-layout-sidebar-inset"} />
+          {!open && <span>{words.info}</span>}
+        </button>
+        <div id="zevi-intro" className={styles.intro} ref={panel} aria-hidden={!open}>
+          <span className={styles.location}>Zona Esmeralda · Estado de México</span>
+          <h1 id="strategy-title">{one} <br />{two} <br />{three}<span className="visually-hidden">{copy.title.slice(words.lines.join(" ").length)}</span><span aria-hidden="true">.</span></h1>
+          <p className={styles.lead}>{words.lead}</p>
+          <p className={styles.short}>{words.short}</p>
+          <div className={styles.buttons}>
+            <Link tabIndex={open ? undefined : -1} href="/propiedades">{copy.properties}<i className="bi bi-arrow-right" aria-hidden="true" /></Link>
+            <Link tabIndex={open ? undefined : -1} href="/contact">{copy.advice}</Link>
+          </div>
         </div>
+        <Gallery />
       </div>
-      <Gallery />
       <div className={styles.audiences}>
         <Link href="/contact">
           <svg aria-hidden="true" viewBox="0 0 48 48"><path d="M2 42h44M6 42V20L21 7l15 13v7M2 23 21 6l19 17M12 42V25h10v17M27 29h15v13M32 34v3m5-3v3M18 17h6v4h-6z"/></svg>
