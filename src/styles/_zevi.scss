@@ -1,0 +1,56 @@
+$zevi-font: 'Manrope Variable', Arial, sans-serif;
+
+body .main-page-wrapper:has(#zevi-menu) {
+  overflow-x: clip;
+  font-family: $zevi-font;
+  h1, h2, h3, h4, h5, h6, p, input, textarea, select, button {font-family:$zevi-font}
+  .zevi-olivia .teaser {background:#102333;border-color:#b49a70}
+  .zevi-olivia .panel, .zevi-olivia .panel header {background:#102333}
+  .scroll-top {left:18px; right:auto; background:#087f83;}
+}
+.zevi-home {
+  --zevi-gutter:5.35vw;
+  @media(max-width:1199px){--zevi-gutter:4vw}
+  @media(max-width:990px){--zevi-gutter:4.6vw}
+  @media(max-width:760px){--zevi-gutter:5.65vw}
+  color:#102333; font:500 16px/1.5 $zevi-font; background:white;
+  .zevi-properties {scroll-margin-top:95px}
+  .listing-card-one {
+    border-radius:6px; border:1px solid #d7e0e5;
+    .img-gallery {padding:0!important}
+    .img-gallery div {border-radius:0}
+    .img-gallery .tag {background:#102333;color:white;border-radius:3px;padding:5px 12px}
+    .property-info .title {font:700 clamp(19px,1.5vw,28px)/1.28 $zevi-font;letter-spacing:-.03em;color:#102333}
+    .property-info .title:hover {color:#087f83}
+    .property-info .address, .property-info .feature li {color:#536575}
+    .property-info .price {font-size:18px!important;font-weight:700!important;color:#102333}
+  }
+  .strategy-home {
+    padding:5vw var(--zevi-gutter); background:#f3f5f5;
+    h2 {font:700 clamp(28px,3vw,56px)/1.14 $zevi-font;letter-spacing:-.045em;margin:0}
+    h3 {font-weight:700;font-size:17px}
+    p,li {color:#536575;line-height:1.65;font-size:16px}
+    &__intro, &__search-head {display:grid;grid-template-columns:1fr 1fr;gap:6vw}
+    &__intro h2::before {content:"";display:block;width:40px;height:3px;background:#b49a70;margin-bottom:19px}
+    &__search {margin-top:3vw;background:white;padding:3vw}
+    &__search-head h2 {font-size:clamp(24px,2.35vw,44px)}
+    &__columns {display:grid;grid-template-columns:.95fr 1.15fr 1fr;gap:3vw;margin-block:30px;border-block:1px solid #d7e0e5;padding-block:24px}
+    ul {margin:0;padding-left:19px}
+    li::marker {color:#b49a70}
+    .two-columns {columns:2}
+    @media(max-width:990px){
+      padding-block:38px;
+      &__intro, &__search-head, &__columns {grid-template-columns:1fr;gap:16px}
+      &__search {padding:22px}
+    }
+    @media(max-width:460px){.two-columns {columns:1}}
+  }
+  .feedback-section-one .title-one img, .fancy-banner-two .title-one img {display:none}
+}
+// Keep the chat available without covering the property shortcuts.
+.main-page-wrapper:has(.zevi-home) .zevi-olivia:not(:has(.panel)) {
+  left:auto; right:10px; bottom:10px;
+  .teaser {padding:4px; animation:none}
+  .teaser > span, .teaser > em {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  .teaser b {width:38px;height:38px;flex-basis:38px}
+}

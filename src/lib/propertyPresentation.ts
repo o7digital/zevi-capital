@@ -80,6 +80,7 @@ export function matchesPropertyCategory(property: PropertySummary, category: str
   const type = normalizeText(property.property_type || '');
   const text = !type || type === 'desarrollo' ? normalizeText(property.title) : type;
   switch (category) {
+    case 'developments': return /desarrollo|development|proyecto|project|preventa/.test(type + ' ' + normalizeText(property.title));
     case 'buildings': return /edificio|building/.test(text);
     case 'offices': return /oficina|office/.test(text);
     case 'warehouses': return /bodega|nave|industrial|warehouse/.test(text);

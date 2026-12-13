@@ -68,3 +68,13 @@ test('other regions includes identified states outside CDMX and Estado de Méxic
     assert.equal(matchesPropertyCategory({ title: '', location }, 'otherRegions'), /Baja California Sur|Yucatán/.test(location), location);
   }
 });
+
+test('development shortcut selects projects and preserves the other filter rules', () => {
+  const cards = [
+    { id: 7, title: 'Juventud', property_type: 'Desarrollo residencial', operation_type: 'Venta' },
+    { id: 9, title: 'Lago | Preventa', property_type: 'Departamento', operation_type: 'Venta' },
+    { id: 11, title: 'Casa', property_type: 'Casa', operation_type: 'Renta' },
+  ];
+  assert.deepEqual(filterProperties(cards, { ...defaultPropertyFilters, category: 'developments' }).map(p => p.id), [9, 7]);
+  assert.equal(filterProperties(cards, { ...defaultPropertyFilters, category: 'developments', operation: 'rent' }).length, 0);
+});

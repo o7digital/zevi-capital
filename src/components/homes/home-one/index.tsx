@@ -4,25 +4,20 @@ import Banner from "./Banner"
 import Feedback from "./Feedback"
 import BLockFeatureOne from "./BLockFeatureOne"
 import Property from "./Property"
-import BLockFeatureFive from "./BLockFeatureFive"
-import FancyBannerThree from "./FancyBannerThree"
 import FancyBanner from "@/components/common/FancyBanner"
 
-const HomeOne = () => {
+export default function HomeOne() {
   return (
     <>
-      <HeaderOne style={false} />
-      <Banner />
-      <BLockFeatureOne />
-      <Property />
-      {/* <AgentArea style={false} /> */}
-      <Feedback />
-      {/* <BLockFeatureFive style={false} /> */}
-      <FancyBanner style={false} />
-      {/* <FancyBannerThree /> */}
+      <HeaderOne />
+      <main className="zevi-home">
+        <Banner />
+        <Property />
+        <BLockFeatureOne />
+        <Feedback />
+        <FancyBanner style={false} />
+      </main>
       <FooterOne style={false} />
     </>
   )
 }
-
-export default HomeOne

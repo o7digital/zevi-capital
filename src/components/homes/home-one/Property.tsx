@@ -6,7 +6,7 @@ import property_data from "@/data/home-data/PropertyData";
 import { useTranslation } from "@/contexts/TranslationContext";
 import { DirectusPropertyCard, fetchDirectusProperties } from "@/lib/directusProperties";
 import { defaultPropertyFilters, filterProperties, formatPropertyPrice, matchesPropertyCategory, PropertyFilters, propertyCategories, propertyCopy, propertyOperations } from "@/lib/propertyPresentation";
-import titleShape from "@/assets/images/shape/title_shape_03.svg";
+
 import styles from "./Property.module.css";
 
 const fallbackProperties = property_data.filter(item => item.page === "home_1");
@@ -21,9 +21,27 @@ function readFilters(): PropertyFilters {
    return filters;
 }
 
+const sectors = [
+   { id: "warehouses", icon: "bi-building-gear", es: "Industrial", en: "Industrial", fr: "Industrie" },
+   { id: "offices", icon: "bi-buildings", es: "Oficinas", en: "Offices", fr: "Bureaux" },
+   { id: "retail", icon: "bi-shop", es: "Retail", en: "Retail", fr: "Commerces" },
+   { id: "land", icon: "bi-map", es: "Terrenos", en: "Land", fr: "Terrains" },
+   { id: "residential", icon: "bi-house-door", es: "Residencial", en: "Residential", fr: "Résidentiel" },
+   { id: "developments", icon: "bi-layers", es: "Desarrollos", en: "Developments", fr: "Programmes" },
+];
+
+const heading = {
+   es: { title: "Propiedades destacadas", filters: "Filtros", all: "Todas", see: "Ver todas las propiedades", count: (n: number) => `Ver las ${n} propiedades` },
+   en: { title: "Featured properties", filters: "Filters", all: "All", see: "View all properties", count: (n: number) => `View all ${n} properties` },
+   fr: { title: "Notre sélection de biens", filters: "Filtres", all: "Tous", see: "Voir tous les biens", count: (n: number) => `Voir les ${n} biens` },
+};
+
 const Property = () => {
    const { t, locale } = useTranslation();
    const copy = propertyCopy[locale];
+   const words = heading[locale];
+   const [expanded, setExpanded] = useState(false);
+   const [showAll, setShowAll] = useState(false);
    const hasDirectusConfig = Boolean(process.env.NEXT_PUBLIC_DIRECTUS_URL);
    const [properties, setProperties] = useState<Card[]>(hasDirectusConfig ? [] : fallbackProperties);
    const [isLoading, setIsLoading] = useState(hasDirectusConfig);
@@ -33,7 +51,9 @@ const Property = () => {
    const [filtersReady, setFiltersReady] = useState(false);
 
    useEffect(() => {
-      const restore = () => { setFilters(readFilters()); };
+      const restore = () => { const saved = readFilters();
+         setFilters(saved);
+         setExpanded(Object.keys(saved).some(k => k !== "category" && saved[k as keyof PropertyFilters] !== defaultPropertyFilters[k as keyof PropertyFilters])); };
       restore();
       setFiltersReady(true);
       window.addEventListener('popstate', restore);
@@ -90,13 +110,26 @@ const Property = () => {
    );
 
    return (
-      <section id="properties" aria-label={t('property.properties')} className="property-listing-one bg-pink-two mt-150 xl-mt-120 pt-140 xl-pt-120 lg-pt-80 pb-180 xl-pb-120 lg-pb-100">
-         <div className="container">
-            <div className="title-one text-center text-lg-start mb-45 xl-mb-30 lg-mb-20">
-               <h3>{t('property.featured')} <span>{t('property.properties')} <Image src={titleShape} alt="" /></span></h3>
-               <p className="fs-22 mt-xs">{t('property.subtitle')}</p>
+      <section id="properties" aria-label={t('property.properties')} className="property-listing-one zevi-properties">
+         <div className={styles.wrap}>
+            <div className={styles.heading}>
+               <h2>{words.title}</h2>
+               <Link href="/propiedades" className={styles.catalogLink}>
+                  {hasDirectusConfig && properties.length ? words.count(properties.length) : words.see} <i aria-hidden="true" className="bi bi-arrow-up-right" />
+               </Link>
             </div>
-            <form className={styles.filters} role="search" onSubmit={event => event.preventDefault()}>
+            <div className={styles.sectors} role="group" aria-label={copy.type}>
+               <button type="button" aria-pressed={!filters.category && !filters.type} onClick={() => change("category", "")}>{words.all}</button>
+               {sectors.map(sector => (
+                  <button type="button" key={sector.id} aria-pressed={filters.category === sector.id} onClick={() => change("category", filters.category === sector.id ? "" : sector.id)}>
+                     <i className={"bi " + sector.icon} aria-hidden="true" /> {sector[locale]}
+                  </button>
+               ))}
+               <button type="button" className={styles.advanced} aria-expanded={expanded} aria-controls="zevi-filters" onClick={() => setExpanded(!expanded)}>
+                  <i className="bi bi-sliders" aria-hidden="true" /> {words.filters}
+               </button>
+            </div>
+            <form hidden={!expanded} id="zevi-filters" className={styles.filters} role="search" onSubmit={event => event.preventDefault()}>
                <div className={styles.categoryHeader}>
                   <span>{copy.type}</span>
                   <button type="button" className={styles.allCategories} aria-pressed={!filters.category && !filters.type} onClick={() => change('category', '')}>{copy.allCategories}</button>
@@ -132,13 +165,12 @@ const Property = () => {
             </form>
             <div className={styles.results}>
                <span role="status" aria-live="polite">{isLoading ? copy.loading : loadError ? copy.loadError : `${filtered.length} ${copy.results}`}</span>
-               <Link href="/propiedades" className={styles.catalogLink}>{locale === 'fr' ? 'Explorer les biens au Mexique' : locale === 'en' ? 'Explore properties across Mexico' : 'Explorar propiedades en todo México'}</Link>
                {active && <button type="button" className={styles.reset} onClick={reset}>{copy.reset}</button>}
                {loadError && <button type="button" className={styles.reset} onClick={() => setAttempt(value => value + 1)}>{copy.retry}</button>}
             </div>
             {!isLoading && !loadError && filtered.length === 0 && <p className={styles.empty}>{copy.noResults}</p>}
             <div className="row gx-xxl-5">
-               {!isLoading && !loadError && filtered.map(item => {
+               {!isLoading && !loadError && filtered.slice(0, showAll || active ? filtered.length : 6).map(item => {
                   const href = 'href' in item && item.href ? item.href : '/listing_details_01';
                   const operations = propertyOperations(item);
                   const tag = operations.map(operation => operation === 'sale' ? copy.sale : copy.rent).join(' / ') || item.tag;
@@ -174,6 +206,9 @@ const Property = () => {
                   );
                })}
             </div>
+            {!active && !showAll && filtered.length > 6 && (
+               <button type="button" className={styles.more} onClick={() => setShowAll(true)}>{copy.more} <i className="bi bi-plus" aria-hidden="true" /></button>
+            )}
          </div>
       </section>
    );

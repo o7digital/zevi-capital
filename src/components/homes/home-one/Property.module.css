@@ -1,21 +1,21 @@
-.filters { background: #fff; border: 1px solid #e2e6e8; border-radius: 20px; padding: 24px; margin: 28px 0 16px; }
-.categoryHeader { display: flex; align-items: center; justify-content: space-between; gap: 16px; color: #112532; font-size: 16px; font-weight: 500; }
+.filters { background: #fff; border: 1px solid #e2e6e8; border-radius: 6px; padding: 24px; margin: 28px 0 16px; }
+.categoryHeader { display: flex; align-items: center; justify-content: space-between; gap: 16px; color: #102333; font-size: 16px; font-weight: 500; }
 .allCategories { border: 1px solid #cddcdd; border-radius: 20px; background: white; color: #087f83; padding: 5px 18px; font-size: 14px; }
 .allCategories[aria-pressed="true"] { background: #087f83; color: white; border-color: #087f83; }
 .categories { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 16px; padding: 24px 0; margin-bottom: 24px; border-bottom: 1px solid #e2e6e8; }
-.category { display: flex; flex-direction: column; align-items: center; gap: 10px; min-width: 0; padding: 6px 0; border: 0; background: transparent; color: #52636e; font-size: 14px; line-height: 1.4; text-align: center; }
-.categoryIcon { display: flex; align-items: center; justify-content: center; width: 68px; height: 68px; border: 1px solid #e2e6e8; border-radius: 18px; background: #f7f9fa; color: #203747; font-size: 30px; transition: background .2s, color .2s, border-color .2s; }
+.category { display: flex; flex-direction: column; align-items: center; gap: 10px; min-width: 0; padding: 6px 0; border: 0; background: transparent; color: #536575; font-size: 14px; line-height: 1.4; text-align: center; }
+.categoryIcon { display: flex; align-items: center; justify-content: center; width: 68px; height: 68px; border: 1px solid #e2e6e8; border-radius: 18px; background: #f7f9fa; color: #102333; font-size: 30px; transition: background .2s, color .2s, border-color .2s; }
 .category:hover .categoryIcon, .category[aria-pressed="true"] .categoryIcon { background: #e9f5f4; color: #087f83; border-color: #087f83; }
 .category[aria-pressed="true"] { color: #06676a; font-weight: 600; }
-.categoryCount { color: #6b7c85; font-size: 12px; }
+.categoryCount { color: #536575; font-size: 12px; }
 .category:focus-visible, .allCategories:focus-visible { outline: 2px solid #087f83; outline-offset: 4px; border-radius: 8px; }
 .fields { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
-.field { display: flex; flex-direction: column; gap: 6px; color: #203747; font-size: 14px; font-weight: 500; min-width: 0; }
+.field { display: flex; flex-direction: column; gap: 6px; color: #102333; font-size: 14px; font-weight: 500; min-width: 0; }
 .search { grid-column: span 2; }
-.field input, .field select { width: 100%; height: 46px; padding: 8px 12px; border: 1px solid #b8c5cd; border-radius: 8px; color: #203747; background: white; font: inherit; }
+.field input, .field select { width: 100%; height: 46px; padding: 8px 12px; border: 1px solid #b8c5cd; border-radius: 8px; color: #102333; background: white; font: inherit; }
 .field input:focus, .field select:focus { outline: 2px solid #087f83; outline-offset: 2px; }
-.help { margin: 16px 0 0; color: #52636e; font-size: 14px; line-height: 1.5; }
-.results { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin: 20px 0 0; }
+.help { margin: 16px 0 0; color: #536575; font-size: 14px; line-height: 1.5; }
+.results { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin: 15px 0 0; color: #536575; font-size: 14px; }
 .catalogLink { color: #06676a; text-decoration: underline; text-underline-offset: 4px; font-size: 15px; }
 .reset { border: 1px solid #087f83; border-radius: 8px; padding: 8px 16px; color: #087f83; background: white; font-size: 15px; }
 .reset:hover { background: #eef4f7; }
@@ -27,3 +27,22 @@
 .empty { text-align: center; padding: 48px 20px; }
 @media(max-width: 991px) { .categories { grid-template-columns: repeat(4, minmax(0, 1fr)); } .fields { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media(max-width: 575px) { .filters { padding: 18px; } .categories { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 12px; } .fields { grid-template-columns: minmax(0, 1fr); } .search { grid-column: auto; } }
+
+
+.wrap {padding:clamp(38px,4.4vw,86px) var(--zevi-gutter) 60px}
+.heading {display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:13px}
+.heading h2 {color:#102333;font:700 clamp(30px,3.25vw,66px)/1.14 "Manrope Variable",Arial,sans-serif;letter-spacing:-.05em;margin:0}
+.heading .catalogLink {font-weight:700;color:#102333;text-decoration:none;border-bottom:2px solid #087f83;padding-bottom:6px}
+.catalogLink i {color:#087f83;margin-left:10px}
+.heading .catalogLink:hover {color:#087f83}
+.sectors {display:flex;align-items:center;gap:6px 1.8vw;flex-wrap:wrap;border-bottom:1px solid #d7e0e5;margin-top:26px}
+.sectors button {display:flex;gap:8px;align-items:center;border:none;background:transparent;color:#536575;padding:9px 0 14px;font:500 15px/1.5 "Manrope Variable",Arial,sans-serif;border-bottom:2px solid transparent}
+.sectors button:hover,.sectors button[aria-pressed=true],.sectors button[aria-expanded=true] {border-color:#087f83;color:#102333}
+.sectors button[aria-pressed=true] {font-weight:700}
+.sectors i {font-size:18px;color:#087f83}
+.sectors .advanced {margin-left:auto;font-weight:700;color:#102333}
+.more {display:flex;align-items:center;gap:12px;background:#087f83;color:white;border:0;font-weight:700;font-size:15px;border-radius:4px;padding:13px 23px;margin:40px auto 0}
+.more:hover {background:#102333}
+.wrap button:focus-visible,.wrap a:focus-visible {outline:3px solid #087f83;outline-offset:3px}
+@media(max-width:1120px){.sectors button{font-size:14px}.sectors i{display:none}.sectors .advanced i{display:inline}}
+@media(max-width:760px){.wrap{padding-block:32px}.heading h2{font-size:clamp(27px,7.4vw,36px)}.sectors{margin-top:18px;gap:2px 15px}.sectors button{padding:7px 0}.sectors .advanced{margin:0}.heading .catalogLink{font-size:14px}}
