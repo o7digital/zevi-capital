@@ -9,7 +9,9 @@ import { catalogChildLinks, propertyPath, propertyTransactions, serializeSeoJson
 import styles from './PropertyCatalog.module.css';
 
 export default function PropertyCatalog({ catalog, catalogs }: { catalog: Catalog; catalogs: Map<string, Catalog> }) {
-  const links = catalogChildLinks(catalog, catalogs);
+  const children = catalogChildLinks(catalog, catalogs);
+  const operations = children.filter(link => link.path.includes('/operacion/'));
+  const links = children.filter(link => !link.path.includes('/operacion/'));
   const crumbs = [{ label: 'Inicio', path: '/' }, ...catalog.breadcrumbs];
   const schema = {
     '@context': 'https://schema.org', '@graph': [
@@ -29,8 +31,10 @@ export default function PropertyCatalog({ catalog, catalogs }: { catalog: Catalo
           <header className={styles.heading}>
             <p className={styles.eyebrow}>ZEVI CAPITAL · MÉXICO</p>
             <h1>{catalog.heading}</h1>
-            <p>{catalog.description}</p>
-            <p className={styles.intro}>Revisa las características, fotografías, ubicación y condiciones de cada inmueble. Contacta a ZeVi Capital para confirmar disponibilidad y recibir asesoría sobre la propiedad que te interesa.</p>
+            <p className={styles.intro}>{catalog.summary}</p>
+            {operations.length > 0 && <nav className={styles.operations} aria-label="Explorar por operación">
+              {operations.map(link => <Link href={link.path} key={link.path}>{catalogs.get(link.path)!.heading} <span>({link.count})</span></Link>)}
+            </nav>}
           </header>
           {links.length > 0 && <section className={styles.explore} aria-labelledby="explore-title">
             <h2 id="explore-title">Explora por ubicación y tipo de inmueble</h2>
@@ -39,7 +43,7 @@ export default function PropertyCatalog({ catalog, catalogs }: { catalog: Catalo
             </nav>
           </section>}
           <section aria-labelledby="available-title">
-            <h2 id="available-title" className={styles.results}>{catalog.properties.length} {catalog.properties.length === 1 ? 'propiedad publicada' : 'propiedades publicadas'}</h2>
+            <h2 id="available-title" className={styles.results}>{catalog.resultHeading === catalog.heading ? 'Anuncios publicados' : catalog.resultHeading} ({catalog.properties.length})</h2>
             <div className={styles.grid}>
               {catalog.properties.map((property, i) => {
                 const image = directusPropertyImages(property)[0];

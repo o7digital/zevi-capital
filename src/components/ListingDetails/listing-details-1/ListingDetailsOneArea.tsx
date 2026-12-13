@@ -9,7 +9,7 @@ import { DirectusProperty, directusPropertyImages } from "@/lib/directusProperti
 import { propertyPlainText, propertyTransactions } from "@/lib/propertySeo"
 import { useTranslation } from "@/contexts/TranslationContext"
 
-const ListingDetailsOneArea = ({ property, seoLinks }: { property: DirectusProperty; seoLinks: ReactNode }) => {
+const ListingDetailsOneArea = ({ property, seoLinks, recommendations }: { property: DirectusProperty; seoLinks: ReactNode; recommendations: ReactNode }) => {
    const { t } = useTranslation();
 
    const galleryImages = property
@@ -63,6 +63,7 @@ const ListingDetailsOneArea = ({ property, seoLinks }: { property: DirectusPrope
                         </ul>
                      </div>
                   </div>
+                  {recommendations}
                   <Link href="/#properties" className="btn-four d-inline-flex align-items-center justify-content-center rounded-circle">
                      <i className="bi bi-arrow-left"></i>
                   </Link>

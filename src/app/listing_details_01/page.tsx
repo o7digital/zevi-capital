@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import ListingDetailsOne from '@/components/ListingDetails/listing-details-1';
-import PropertySeoLinks from '@/components/property-seo/PropertySeoLinks';
+import { getPropertyCatalogs } from '@/lib/propertyCatalog.server';
+import PropertySeoLinks, { SimilarProperties } from '@/components/property-seo/PropertySeoLinks';
 import Wrapper from '@/layouts/Wrapper';
 import { getPublishedProperty } from '@/lib/publishedProperties.server';
 import { directusPropertyImages } from '@/lib/directusProperties';
@@ -24,11 +25,16 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
 export default async function PropertyPage({ searchParams }: Props) {
   const property = await getPublishedProperty(typeof searchParams?.id === 'string' ? searchParams.id : '');
   if (!property) notFound();
+  // A temporary catalog failure must not take an individual property offline.
+  const catalogs = await getPropertyCatalogs().catch(() => new Map());
   const schema = propertyListingSchema(property, directusPropertyImages(property).map(image => image.img));
   return (
     <Wrapper>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeSeoJson(schema) }} />
-      <ListingDetailsOne property={property} seoLinks={<PropertySeoLinks property={property} />} />
+      <ListingDetailsOne property={property}
+        seoLinks={<PropertySeoLinks property={property} catalogs={catalogs} />}
+        recommendations={<SimilarProperties property={property} catalogs={catalogs} />}
+      />
     </Wrapper>
   );
 }

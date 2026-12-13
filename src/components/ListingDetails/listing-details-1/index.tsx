@@ -5,11 +5,11 @@ import FooterFour from "@/layouts/footers/FooterFour"
 import type { DirectusProperty } from "@/lib/directusProperties"
 import type { ReactNode } from "react"
 
-const ListingDetailsOne = ({ property, seoLinks }: { property: DirectusProperty; seoLinks: ReactNode }) => {
+const ListingDetailsOne = ({ property, seoLinks, recommendations }: { property: DirectusProperty; seoLinks: ReactNode; recommendations: ReactNode }) => {
   return (
     <>
       <HeaderOne style={true} />
-      <ListingDetailsOneArea property={property} seoLinks={seoLinks} />
+      <ListingDetailsOneArea property={property} seoLinks={seoLinks} recommendations={recommendations} />
       <FancyBanner />
       <FooterFour />
     </>

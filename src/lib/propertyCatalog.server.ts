@@ -8,7 +8,7 @@ export const getPropertyCatalogs = cache(async () => buildPropertyCatalogs(await
 
 export function catalogMetadata(catalog: PropertyCatalog): Metadata {
   const title = `${catalog.heading} | ZeVi Capital`;
-  const description = `${catalog.heading}. ${catalog.description}`.slice(0, 160);
+  const description = catalog.description;
   return {
     title, description, alternates: { canonical: SITE_URL + catalog.path },
     robots: { index: catalog.indexable, follow: true },

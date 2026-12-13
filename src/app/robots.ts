@@ -19,7 +19,7 @@ export default function robots(): MetadataRoute.Robots {
         "/blog_",
       ],
     },
-    sitemap: "https://www.zevicapital.com/sitemap.xml",
+    sitemap: ["https://www.zevicapital.com/sitemap.xml", "https://www.zevicapital.com/sitemap-images.xml"],
     host: "https://www.zevicapital.com",
   };
 }

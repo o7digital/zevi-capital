@@ -43,3 +43,15 @@ L’accueil et les pages institutionnelles conservent leurs titres, descriptions
 Avant de réécrire une page déjà performante, examiner ses requêtes, clics et positions dans Search Console. Le classement des pages géographiques et le trafic doivent être suivis après publication ; le nombre de biens disponibles ne mesure pas le volume de recherche.
 
 Vérifications : `node --test tests/property-*.test.cjs`, `npm run build`, puis contrôle HTTP sans JavaScript des métadonnées, fiches, collections, sitemap et robots.txt, et vérification Firefox sur mobile et ordinateur.
+
+## Pages par opération
+
+Le catalogue national, une page d’État ou un type de bien au niveau national peuvent proposer des liens vers des sélections de vente et de location. Par exemple, `/propiedades/tipo/terrenos/operacion/venta` repose exclusivement sur les biens déclarés en vente. Une annonce mixte apparaît dans les deux sélections, mais ne compte qu’une fois dans le total. Les opérations à confirmer restent dans le catalogue général.
+
+Les pages existantes gardent leurs URL et titres. Les sélections supplémentaires rejoignent le sitemap et la navigation si chaque opération réunit au moins trois annonces, si le filtre écarte au moins trois annonces, si la sélection représente au plus 85 % du parent et si elle ne reproduit pas une sélection déjà indexable. Ces seuils sont des choix éditoriaux. Une sélection devenue trop petite reste consultable avec `noindex, follow` tant qu’il reste des biens. Une catégorie sans bien répond 404. Quand la page existante ne propose qu’une opération, son intertitre et sa description la précisent.
+
+Une fiche propose jusqu’à trois biens publiés de la même famille dans le même État, en privilégiant la même ville et en exigeant une opération en commun. Sans localisation fiable ou sans opération précisée, cette recommandation est omise. Les prix de départ ou au m² sont exclus des offres à montant exact dans les données structurées.
+
+Le sitemap principal reste accessible à `/sitemap.xml`. Le fichier `/sitemap-images.xml` relie chaque URL de fiche à sa couverture. Les deux sont déclarés dans `/robots.txt`.
+
+Lors d’une nouvelle publication, comparer le titre, la description, la canonique et les titres visibles de l’accueil avec la production, puis contrôler les URL de fiches et de collections dans le sitemap avec l’inventaire publié au même instant. Les requêtes historiques « Consultoría inmobiliaria Zona Esmeralda » et « Inversión inmobiliaria Zona Esmeralda » restent associées à l’accueil. Les classements s’évaluent séparément dans Search Console.

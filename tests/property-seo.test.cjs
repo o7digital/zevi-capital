@@ -82,3 +82,57 @@ test('cleans HTML entities and prevents listing data from breaking out of JSON-L
   assert.ok(!json.includes('</script>'));
   assert.deepEqual(JSON.parse(json), unsafe);
 });
+
+const listing = (id, operation_type, location = 'Polanco, Miguel Hidalgo, Ciudad de México') =>
+  ({ id, operation_type, property_type: 'Oficina', status: 'published', title: 'Oficina ' + id, location, cover_image: 'cover-' + id });
+
+test('split mixed catalogs by real transaction without publishing duplicate groups', () => {
+  const items = [listing(1,'Renta'),listing(2,'Rental'),listing(3,'Renta'),listing(4,'Venta y renta'),
+    listing(5,'Sale'),listing(6,'Venta'),listing(7,'Venta'),listing(8,'Por confirmar')];
+  const catalogs = seo.buildPropertyCatalogs(items);
+  for (const [op, ids] of [['venta', [4,5,6,7]], ['renta', [1,2,3,4]]]) {
+    const group = catalogs.get('/propiedades/operacion/' + op);
+    assert.equal(group.indexable, true);
+    assert.equal(group.heading, 'Propiedades en ' + op + ' en México');
+    assert.deepEqual(group.properties.map(i => i.id), ids);
+    assert.equal(catalogs.get('/propiedades/tipo/oficinas/operacion/' + op).indexable, false);
+    assert(seo.catalogChildLinks(catalogs.get('/propiedades'), catalogs).some(l => l.path === group.path));
+  }
+  const shrunk = seo.buildPropertyCatalogs(items.slice(2));
+  assert.equal(shrunk.get('/propiedades/operacion/renta').indexable, false);
+  assert.equal(seo.catalogChildLinks(shrunk.get('/propiedades'), shrunk).some(l => l.path.endsWith('/operacion/renta')), false);
+  assert(!seo.buildPropertyCatalogs([listing(9,'Venta')]).has('/propiedades/operacion/renta'));
+  assert.deepEqual(seo.propertyTransactions(listing(9,'No disponible')), []);
+});
+
+test('preserve a known page heading while describing the actual local offer', () => {
+  const items = [1,2,3,4].map(id => listing(id, 'Renta'));
+  const catalogs = seo.buildPropertyCatalogs(items);
+  const local = catalogs.get('/propiedades/ciudad-de-mexico/tipo/oficinas');
+  assert.equal(local.heading, 'Oficinas en Ciudad de México');
+  assert.equal(local.resultHeading, 'Oficinas en renta en Ciudad de México');
+  assert(local.description.includes('Miguel Hidalgo'));
+  assert(!local.description.includes('venta'));
+  assert(!catalogs.get('/propiedades/operacion/renta').indexable);
+  const extras = seo.relatedCatalogLinks(items[0], catalogs);
+  assert(extras.some(link => link.path === '/propiedades/ciudad-de-mexico/miguel-hidalgo/tipo/oficinas'));
+  assert(extras.every(link => catalogs.get(link.path).indexable));
+  assert.equal(seo.relatedCatalogLinks(listing(10,'Venta'), catalogs).length, 0);
+});
+
+test('similar properties are published, illustrated, local and have matching category and operation', () => {
+  const p = listing(1, 'Renta');
+  const choices = [p, listing(2, 'Venta'), listing(3, 'Renta', 'Tijuana, Baja California'),
+    listing(4, 'Renta', 'Cuauhtémoc, Ciudad de México'), listing(5, 'Renta y venta'),
+    {...listing(6,'Renta'), status:'draft'}, {...listing(7,'Renta'), cover_image:null},
+    {...listing(8,'Renta'), property_type:'Terreno'}];
+  assert.deepEqual(seo.similarListings(p,choices).map(item => item.id), [5,4]);
+  assert.deepEqual(seo.similarListings({...p, location:''},choices), []);
+});
+
+test('do not turn starting or indicative prices into exact offers', () => {
+  for (const label of ['Desde $300,000', 'A partir de 2000', 'Precio por confirmar', 'Consultar', 'USD 50/m&sup2;']) {
+    assert(!seo.propertyListingSchema({...land,price_text:label},[]).offers);
+  }
+  assert.equal(seo.propertyPlainText('&iexcl;En venta!'), '¡En venta!');
+});
