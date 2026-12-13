@@ -42,7 +42,7 @@ const Property = () => {
    const words = heading[locale];
    const [expanded, setExpanded] = useState(false);
    const [showAll, setShowAll] = useState(false);
-   const hasDirectusConfig = Boolean(process.env.NEXT_PUBLIC_DIRECTUS_URL || process.env.NEXT_PUBLIC_PREVIEW_CATALOG_URL);
+   const hasDirectusConfig = Boolean(process.env.NEXT_PUBLIC_DIRECTUS_URL || process.env.NEXT_PUBLIC_ZEVI_CATALOG_URL);
    const [properties, setProperties] = useState<Card[]>(hasDirectusConfig ? [] : fallbackProperties);
    const [isLoading, setIsLoading] = useState(hasDirectusConfig);
    const [loadError, setLoadError] = useState(false);

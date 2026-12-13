@@ -60,3 +60,28 @@ test('only published titled inventory enters collections, and only public fields
     assert.equal(data[0].photos[0].image.id, 'photo');
   } finally { global.fetch = realFetch; }
 });
+
+test('use the public catalog only as a fallback and preserve the configured Directus host', async () => {
+  const original = process.env.NEXT_PUBLIC_DIRECTUS_URL;
+  const fallback = process.env.NEXT_PUBLIC_ZEVI_CATALOG_URL;
+  const getBackend = () => load('../src/lib/publishedProperties.server.ts', { 'server-only': {}, react: { cache: fn => fn }, './propertySeo': pure });
+  try {
+    const requested = [];
+    global.fetch = async url => {
+      requested.push(new URL(url).origin);
+      return { ok: true, status: 200, json: async () => ({ data: [] }) };
+    };
+    process.env.NEXT_PUBLIC_ZEVI_CATALOG_URL = 'https://catalog.example.invalid/';
+    await getBackend().getPublishedProperties();
+    delete process.env.NEXT_PUBLIC_DIRECTUS_URL;
+    await getBackend().getPublishedProperties();
+    assert.deepEqual(requested, ['https://properties.example.invalid', 'https://catalog.example.invalid']);
+    delete process.env.NEXT_PUBLIC_ZEVI_CATALOG_URL;
+    await assert.rejects(getBackend().getPublishedProperties(), /not configured/);
+  } finally {
+    global.fetch = realFetch;
+    process.env.NEXT_PUBLIC_DIRECTUS_URL = original;
+    if (fallback === undefined) delete process.env.NEXT_PUBLIC_ZEVI_CATALOG_URL;
+    else process.env.NEXT_PUBLIC_ZEVI_CATALOG_URL = fallback;
+  }
+});
