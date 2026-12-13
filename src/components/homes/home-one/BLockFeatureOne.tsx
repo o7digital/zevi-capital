@@ -48,36 +48,45 @@ const content = {
 const locations = ["Zona Esmeralda", "Atizapán de Zaragoza", "Naucalpan", "Huixquilucan", "Tlalnepantla", "Estado de México", "Ciudad de México", "Querétaro", "Bajío"]
 const ranges = ["$2,000,000 - $5,000,000 MXN", "$5,000,000 - $10,000,000 MXN", "$10,000,000 - $30,000,000 MXN", "+$30,000,000 MXN"]
 
+export function HeroCopy() {
+  const { locale } = useTranslation()
+  const copy = content[locale]
+  return (
+    <div className="zevi-caption">
+      <span>{copy.eyebrow}</span>
+      <h1 id="strategy-title">{copy.title}</h1>
+      <p>{copy.lead}</p>
+      <div className="zevi-actions">
+        <Link href="/contact" className="strategy-btn strategy-btn--dark">{copy.advice}</Link>
+        <Link href="/listing_01" className="strategy-btn">{copy.properties}</Link>
+      </div>
+    </div>
+  )
+}
+
 const BLockFeatureOne = () => {
   const { locale } = useTranslation()
   const copy = content[locale]
 
   return (
-  <section className="strategy-home" aria-labelledby="strategy-title">
+  <section className="strategy-home" aria-labelledby="strategy-search">
     <div className="container">
       <div className="strategy-home__intro">
-        <div>
-          <span className="strategy-home__eyebrow">{copy.eyebrow}</span>
-          <h1 id="strategy-title">{copy.title}</h1>
-        </div>
+        <strong>Where vision meets strategy.</strong>
         <div className="strategy-home__copy">
-          <p className="lead">{copy.lead}</p>
           <p>{copy.description}</p>
           <p>{copy.positioning}</p>
-          <strong>Where vision meets strategy.</strong>
         </div>
       </div>
 
       <div className="strategy-home__actions">
-        <Link href="/contact" className="strategy-btn strategy-btn--dark">{copy.advice}</Link>
-        <Link href="/listing_01" className="strategy-btn">{copy.properties}</Link>
         <Link href="/contact" className="strategy-link">{copy.sell} <i className="bi bi-arrow-up-right" /></Link>
         <Link href="/contact" className="strategy-link">{copy.business} <i className="bi bi-arrow-up-right" /></Link>
       </div>
 
       <div className="strategy-home__search">
         <div className="strategy-home__search-head">
-          <h2>{copy.searchTitle}</h2>
+          <h2 id="strategy-search">{copy.searchTitle}</h2>
           <p>{copy.searchText}</p>
         </div>
         <div className="strategy-home__columns">
